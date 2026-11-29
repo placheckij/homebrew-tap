@@ -5,8 +5,8 @@ class AgentBridge < Formula
 
   desc "Lets Claude drive the Claude Code agents running in herdr on this Mac"
   homepage "https://github.com/placheckij/claude-remote-mcp"
-  url "https://files.pythonhosted.org/packages/0a/9a/d31b5a3f8e4f9de5c1c47b74d894d02f5184b71557517a2881b32f62453c/claude_remote_mcp_agent_bridge-0.3.0.tar.gz"
-  sha256 "758fd5449db8707759df9c8b009db8e751cffae35bd7468e70a75c9c4e722431"
+  url "https://files.pythonhosted.org/packages/e5/99/30e37fd923f2846cf125f4ef4645e92af612e9a328c2236e3a298f00557a/claude_remote_mcp_agent_bridge-0.4.0.tar.gz"
+  sha256 "c393eb73b5b8c03fc3c547f3b54731c4d1c01140ab3dca90d8ece545123ca1f3"
   license "MIT"
 
   depends_on "rust" => :build # pydantic-core and watchfiles
@@ -60,8 +60,8 @@ class AgentBridge < Formula
   end
 
   resource "httpx" do
-    url "https://files.pythonhosted.org/packages/b1/df/48c586a5fe32a0f01324ee087459e112ebb7224f646c0b5023f5e79e9956/httpx-0.28.1.tar.gz"
-    sha256 "75e98c5f16b0f35b567856f597f06ff2270a374470a5c2392242528e3e3e42fc"
+    url "https://files.pythonhosted.org/packages/9a/d5/b4d2c4d397b7c0222635cd069098f232fb5cba31f6749e77b339e263b52c/httpx-0.29.0.tar.gz"
+    sha256 "700928ee6c1f4213795e67c47eba8f8553639069fea89199f71d654e38edc593"
   end
 
   resource "idna" do
