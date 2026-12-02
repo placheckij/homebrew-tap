@@ -5,8 +5,8 @@ class AgentBridge < Formula
 
   desc "Lets Claude drive the Claude Code agents running in herdr on this Mac"
   homepage "https://github.com/placheckij/claude-remote-mcp"
-  url "https://files.pythonhosted.org/packages/e5/99/30e37fd923f2846cf125f4ef4645e92af612e9a328c2236e3a298f00557a/claude_remote_mcp_agent_bridge-0.4.0.tar.gz"
-  sha256 "c393eb73b5b8c03fc3c547f3b54731c4d1c01140ab3dca90d8ece545123ca1f3"
+  url "https://files.pythonhosted.org/packages/39/77/cb77085acd975f7137e80cf868ca040e482c62a5f2d548d9a0e2b15cb7a2/claude_remote_mcp_agent_bridge-1.0.0.tar.gz"
+  sha256 "dd64b93fa98408c7f6046de60d7180e13114319eb2c04c6ed8d75db45f18ce41"
   license "MIT"
 
   depends_on "rust" => :build # pydantic-core and watchfiles
@@ -70,8 +70,8 @@ class AgentBridge < Formula
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/19/14/cf3a6b6448849656e1e5f4e2101f3988dc6789724050096aba1bc5ccf592/opentelemetry_api-1.45.2.tar.gz"
-    sha256 "d7b0008e21e5fd61cbe7a7f34ca3b6905a78ab677d9bc395e299359c75cda6b4"
+    url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
+    sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
   end
 
   resource "psutil" do
@@ -120,8 +120,8 @@ class AgentBridge < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/da/34/30e9280707135d2cfc589dfff3cb796bd07a3aeb1a3e415ba09dd89d7bb4/uvicorn-0.54.0.tar.gz"
-    sha256 "a2e33cbfaa0306f8e6b0c13e0cb89d7d7a2da3e62b90c66e18c33d9807b28620"
+    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
+    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
   end
 
   resource "uvloop" do
