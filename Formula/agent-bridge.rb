@@ -5,8 +5,8 @@ class AgentBridge < Formula
 
   desc "Lets Claude drive the Claude Code agents running in herdr on this Mac"
   homepage "https://github.com/placheckij/claude-remote-mcp"
-  url "https://files.pythonhosted.org/packages/44/0e/4d89eaf017adaa6c76a4e83a8f6d44814c79bc1c405efeb46201210f1dc1/claude_remote_mcp_agent_bridge-1.1.0.tar.gz"
-  sha256 "b4a70a4f34794d00cd75b973db9b49b0049fde1a9aaab48b59df2d91fc15d970"
+  url "https://files.pythonhosted.org/packages/dc/90/d39b1c4f37ea52a14b933e4c5fe6024bd0cf546bbff6e3e5a7aba01c3346/claude_remote_mcp_agent_bridge-1.1.1.tar.gz"
+  sha256 "fcf2dde58e43f0ea2efae528cdc477d58698e8a438b66d39cad848bfc03005cc"
   license "MIT"
 
   depends_on "rust" => :build # pydantic-core and watchfiles
@@ -162,7 +162,8 @@ class AgentBridge < Formula
       To set up the service (its settings, the launch agent, and enrolling this Mac with
       your gateway), run:
         agent-bridge setup
-      After brew upgrade agent-bridge, run it again to restart the service on the new version.
+      After brew upgrade placheckij/tap/agent-bridge, run it again to restart the service
+      on the new version.
     EOS
   end
 
