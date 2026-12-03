@@ -5,8 +5,8 @@ class AgentBridge < Formula
 
   desc "Lets Claude drive the Claude Code agents running in herdr on this Mac"
   homepage "https://github.com/placheckij/claude-remote-mcp"
-  url "https://files.pythonhosted.org/packages/5a/26/c31fcfd6be4c04f9cae3b86b2a6b13af420a583aa3485bba0f0046b0f036/claude_remote_mcp_agent_bridge-1.0.1.tar.gz"
-  sha256 "7632160859b01b933332e3bfe787f39e1ad8b6dbf91536d2ac804b881b425937"
+  url "https://files.pythonhosted.org/packages/44/0e/4d89eaf017adaa6c76a4e83a8f6d44814c79bc1c405efeb46201210f1dc1/claude_remote_mcp_agent_bridge-1.1.0.tar.gz"
+  sha256 "b4a70a4f34794d00cd75b973db9b49b0049fde1a9aaab48b59df2d91fc15d970"
   license "MIT"
 
   depends_on "rust" => :build # pydantic-core and watchfiles
