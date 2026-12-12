@@ -1,12 +1,12 @@
-# The formula placheckij/homebrew-tap serves. Each release (release.yml) sets its url and
+# The formula placheckij/homebrew-tap serves. Each release (homebrew.yml) sets its url and
 # sha256, adds the Python dependencies as resources, and pushes the result to the tap.
 class AgentBridge < Formula
   include Language::Python::Virtualenv
 
   desc "Lets Claude drive the Claude Code agents running in herdr on this Mac"
   homepage "https://github.com/placheckij/claude-remote-mcp"
-  url "https://files.pythonhosted.org/packages/dc/90/d39b1c4f37ea52a14b933e4c5fe6024bd0cf546bbff6e3e5a7aba01c3346/claude_remote_mcp_agent_bridge-1.1.1.tar.gz"
-  sha256 "fcf2dde58e43f0ea2efae528cdc477d58698e8a438b66d39cad848bfc03005cc"
+  url "https://files.pythonhosted.org/packages/90/51/0810ad6bff32e58a4db2d3a0bf7ae46a0319da8e243f661f05406b0f5660/claude_remote_mcp_agent_bridge-1.2.0.tar.gz"
+  sha256 "15e471bd203a3f31fb1274a5026b43cb3adac756f3eb80ace90947b76bd5d539"
   license "MIT"
 
   depends_on "rust" => :build # pydantic-core and watchfiles
@@ -40,8 +40,8 @@ class AgentBridge < Formula
   end
 
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/27/f9/e7820ef181026fea100bde02d811445bf8e883362d7092b6928767147056/fastapi-0.165.0.tar.gz"
-    sha256 "dd94d4128319c1e1d50535ab023ab698f850a4d2822f0e181747b46f4ff3c0ab"
+    url "https://files.pythonhosted.org/packages/49/30/9373e95567a79f52586378b4465414ff3bd0459345e96040df6ae83552f2/fastapi-0.167.0.tar.gz"
+    sha256 "824ab1a0aaed21e2bfea98c9e4b77e673d5d75a26e7e2d61c599319b822cd432"
   end
 
   resource "h11" do
@@ -65,13 +65,13 @@ class AgentBridge < Formula
   end
 
   resource "idna" do
-    url "https://files.pythonhosted.org/packages/f5/08/8eea9d4b8302028f3abb2c0813953f7aec26d33b7a8960ed760e65ff29fa/idna-3.20.tar.gz"
-    sha256 "a7db850025b95ded1eae8a46181a1a6c56c92c96f0e2b005d9ff8dc0210cab44"
+    url "https://files.pythonhosted.org/packages/f4/93/83426e4c44739bb1a111a50d9bbb4a6153da9626b0a662a5abf646d95a02/idna-3.22.tar.gz"
+    sha256 "136575f565152762663bf6bd8c7f11b78fc2e31c9b7bc2305c5a7bc61b7788ed"
   end
 
   resource "opentelemetry-api" do
-    url "https://files.pythonhosted.org/packages/c1/6f/232335085d0f5b1fd61fcbae1099a2d433ac4d0e5ab5f8423a1a9861a8d8/opentelemetry_api-1.45.3.tar.gz"
-    sha256 "3b8b2769fffe5118a310c93639da9c02cbbcfde488866c721b0e7bc0d67a4ab5"
+    url "https://files.pythonhosted.org/packages/7d/b0/99de1d44362c8cafb4ea383f28274fd5af2c06ca538983c912e1f9a6ec67/opentelemetry_api-1.46.1.tar.gz"
+    sha256 "070965952c8c5c5fe4784b19c1a413aaa9d4f9e0651bc3cbac4aa8a74888acd9"
   end
 
   resource "psutil" do
@@ -90,8 +90,8 @@ class AgentBridge < Formula
   end
 
   resource "pydantic-settings" do
-    url "https://files.pythonhosted.org/packages/59/28/227c843eedd29bd78e132e5aafa420d83154b10465c312f9c21ff2eaf77d/pydantic_settings-2.16.3.tar.gz"
-    sha256 "10e36f616623ebb586c05ca3d3cd22927146869db413d4f14c20c514442a1337"
+    url "https://files.pythonhosted.org/packages/5b/4f/bc9ffaa137ad0f0b0391632531e089cb0a6cfc879d7ef3185cfc00af60ab/pydantic_settings-2.16.4.tar.gz"
+    sha256 "673acf91cd87e608bdebb9fe45796ba643714357299f9484642d5601b145b508"
   end
 
   resource "python-dotenv" do
@@ -120,13 +120,13 @@ class AgentBridge < Formula
   end
 
   resource "uvicorn" do
-    url "https://files.pythonhosted.org/packages/60/32/ed1b49f4eca183639f1048bc48494c8e24386c865dce1357cd108d5871ea/uvicorn-0.55.0.tar.gz"
-    sha256 "b65ae5f0f30cdcbc26a104b93d7d19723aa5f46fec3915a6c247d5795449331c"
+    url "https://files.pythonhosted.org/packages/b5/ed/e5edf642fd8ce51f4695d71ce6ac8a3396bf04ddc0c58fa1e88979096117/uvicorn-0.56.0.tar.gz"
+    sha256 "060a22a20146effda0dc29a84b500504a5645f357b796f2e53c075b39c3ca440"
   end
 
   resource "uvloop" do
-    url "https://files.pythonhosted.org/packages/fa/42/02c739ce85fb2ee8d99212c61417da8140c6b87e9d97c430bea520d76044/uvloop-0.23.0.tar.gz"
-    sha256 "28d160f51ab4da3b187063652e643dea6831072add4adc1e6d62afbe73b6be27"
+    url "https://files.pythonhosted.org/packages/4f/07/10cae3b876535a0b9d7fedbafb15a25b3c076aad6908cf06810c9447c453/uvloop-0.24.0.tar.gz"
+    sha256 "5249873ab53a31c2593c5edcfe0cbb334c733b3f15740e0b8576bb3b66c7ce3b"
   end
 
   resource "watchfiles" do
@@ -144,7 +144,11 @@ class AgentBridge < Formula
     link = "#{Etc.getpwuid.dir}/.local/bin/agent-bridge"
     if File.exist?(link)
       # uv tool's link, or pipx's: pipx keeps its virtualenvs in a pipx folder.
-      tool = File.realpath(link).include?("/pipx/") ? "pipx" : "uv tool"
+      tool = if File.realpath(link).include?("/pipx/")
+        "pipx"
+      else
+        "uv tool"
+      end
       odie <<~EOS
         agent-bridge is already installed with #{tool} (#{link}); keep one install. To move
         to Homebrew, run #{tool} uninstall claude-remote-mcp-agent-bridge, then install this
