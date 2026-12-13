@@ -1,13 +1,19 @@
 # The formula placheckij/homebrew-tap serves. Each release (homebrew.yml) sets its url and
-# sha256, adds the Python dependencies as resources, and pushes the result to the tap.
+# sha256, adds the Python dependencies as resources and the bottle block, and pushes the
+# result to the tap.
 class AgentBridge < Formula
   include Language::Python::Virtualenv
 
   desc "Lets Claude drive the Claude Code agents running in herdr on this Mac"
   homepage "https://github.com/placheckij/claude-remote-mcp"
-  url "https://files.pythonhosted.org/packages/90/51/0810ad6bff32e58a4db2d3a0bf7ae46a0319da8e243f661f05406b0f5660/claude_remote_mcp_agent_bridge-1.2.0.tar.gz"
-  sha256 "15e471bd203a3f31fb1274a5026b43cb3adac756f3eb80ace90947b76bd5d539"
+  url "https://files.pythonhosted.org/packages/ff/25/51ad9cc43abf8b0844f8fa7a040f712f90f6818e866cccfd774565c72a91/claude_remote_mcp_agent_bridge-1.3.0.tar.gz"
+  sha256 "769bb3a567ba63d4252f2227523c60adc453b3dd76f76f69528e0fba1e25fb1a"
   license "MIT"
+
+  bottle do
+    root_url "https://github.com/placheckij/claude-remote-mcp/releases/download/agent-bridge-v1.3.0"
+    sha256 cellar: :any, arm64_sequoia: "7d2e5d09930258ebc1bafca7ff46213b50f53f1303b03eb0b839bd19e59ad4fe"
+  end
 
   depends_on "rust" => :build # pydantic-core and watchfiles
   depends_on "libyaml" # pyyaml
@@ -40,8 +46,8 @@ class AgentBridge < Formula
   end
 
   resource "fastapi" do
-    url "https://files.pythonhosted.org/packages/49/30/9373e95567a79f52586378b4465414ff3bd0459345e96040df6ae83552f2/fastapi-0.167.0.tar.gz"
-    sha256 "824ab1a0aaed21e2bfea98c9e4b77e673d5d75a26e7e2d61c599319b822cd432"
+    url "https://files.pythonhosted.org/packages/55/bd/f8baf322449c82a5482d7a14255fead0ce1f8466e7c609f905270c8a3f2c/fastapi-0.168.0.tar.gz"
+    sha256 "7f7f382445916c61eea70106ba4929099f661c17caf63f4e1d05e8013ec4e78d"
   end
 
   resource "h11" do
@@ -140,15 +146,9 @@ class AgentBridge < Formula
   end
 
   def install
-    # One install per Mac. HOME is a temporary folder while brew builds.
-    link = "#{Etc.getpwuid.dir}/.local/bin/agent-bridge"
-    if File.exist?(link)
-      # uv tool's link, or pipx's: pipx keeps its virtualenvs in a pipx folder.
-      tool = if File.realpath(link).include?("/pipx/")
-        "pipx"
-      else
-        "uv tool"
-      end
+    # A build from source refuses a second install; a bottle never runs this, so caveats
+    # warns too, and agent-bridge setup refuses one.
+    if (tool, link = other_install)
       odie <<~EOS
         agent-bridge is already installed with #{tool} (#{link}); keep one install. To move
         to Homebrew, run #{tool} uninstall claude-remote-mcp-agent-bridge, then install this
@@ -162,8 +162,16 @@ class AgentBridge < Formula
   # No service block: agent-bridge setup writes the launch agent, so brew services would
   # manage the same job twice.
   def caveats
+    warning = if (tool, link = other_install)
+      <<~EOS
+        agent-bridge is also installed with #{tool} (#{link}); keep one install. To keep
+        this one, run #{tool} uninstall claude-remote-mcp-agent-bridge before agent-bridge
+        setup: it keeps the settings, the token and the enrollment.
+
+      EOS
+    end
     <<~EOS
-      To set up the service (its settings, the launch agent, and enrolling this Mac with
+      #{warning}To set up the service (its settings, the launch agent, and enrolling this Mac with
       your gateway), run:
         agent-bridge setup
       After brew upgrade placheckij/tap/agent-bridge, run it again to restart the service
@@ -173,5 +181,20 @@ class AgentBridge < Formula
 
   test do
     assert_equal "agent-bridge #{version}", shell_output("#{bin}/agent-bridge --version").strip
+  end
+
+  # One install per Mac: a uv tool or pipx install's tool and link, or nil. HOME is a
+  # temporary folder while brew builds.
+  def other_install
+    link = "#{Etc.getpwuid.dir}/.local/bin/agent-bridge"
+    return unless File.exist?(link)
+
+    # uv tool's link, or pipx's: pipx keeps its virtualenvs in a pipx folder.
+    tool = if File.realpath(link).include?("/pipx/")
+      "pipx"
+    else
+      "uv tool"
+    end
+    [tool, link]
   end
 end
